@@ -5,5 +5,10 @@
 	let { children } = $props();
 </script>
 
-<svelte:head><link rel="icon" href={favicon} /></svelte:head>
-{@render children()}
+<svelte:head
+	><title>Retail</title>
+	<link rel="icon" href={favicon} />
+</svelte:head>
+<main class="font-zodiak mx-auto flex min-h-svh max-w-lg justify-center">
+	{@render children()}
+</main>
