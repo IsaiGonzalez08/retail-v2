@@ -1,4 +1,5 @@
 <script>
+	import { goto } from '$app/navigation';
 	import PrimaryButton from '$lib/components/PrimaryButton.svelte';
 </script>
 
@@ -17,6 +18,6 @@
 				Tap 'Get Started' and we'll swiftly guide you through
 			</p>
 		</div>
-		<PrimaryButton label="Get Started" />
+		<PrimaryButton label="Get Started" onClick={() => goto('/order')} />
 	</div>
 </div>

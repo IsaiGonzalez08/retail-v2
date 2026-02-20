@@ -1,14 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
 @import './zodiak.css';
 @import 'tailwindcss';
+@import 'tw-animate-css';
 
 :root {
-	--primary: #DA6353;
+	--primary: #da6353;
+	--secondary: #d9d9d9;
 	--black: #000101;
 }
 
 @theme inline {
 	--color-primary: var(--primary);
+	--color-secondary: var(--secondary);
 	--color-black: var(--black);
 }
 
