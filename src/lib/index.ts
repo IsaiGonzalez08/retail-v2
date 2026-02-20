@@ -27,3 +27,13 @@ export const steps = [
 		active: false
 	}
 ];
+
+export const items = [
+	{
+		img: '/item-1.png',
+		name: 'Crochet Cardigan',
+		size: 'Medium',
+		quantity: 1,
+		price: '$148.00'
+	}
+];

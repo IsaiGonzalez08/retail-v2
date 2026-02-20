@@ -1,13 +1,10 @@
 <script lang="ts">
-	import { MediaQuery } from 'svelte/reactivity';
 	import * as Drawer from '$lib/components/ui/drawer/index';
 	import * as Dialog from '$lib/components/ui/dialog/index';
 	import Heading from '$lib/components/Heading.svelte';
 	import SecondaryButton from '$lib/components/SecondaryButton.svelte';
 	import PrimaryButton from '$lib/components/PrimaryButton.svelte';
 	import { goto } from '$app/navigation';
-
-	const isDesktop = new MediaQuery('(min-width: 768px)');
 
 	let email = $state('');
 	let order = $state('');
@@ -60,7 +57,13 @@
 		/>
 	</div>
 	<div class="flex flex-col">
-		<SecondaryButton label="Look up order" onClick={() => {}} {disabled} />
+		<SecondaryButton
+			label="Look up order"
+			onClick={() => {
+				goto('/order/select-items');
+			}}
+			{disabled}
+		/>
 		<button
 			class="font-manrope mt-5 text-center font-bold text-black underline"
 			onclick={handleOpenDialog}>Cancel</button
