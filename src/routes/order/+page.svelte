@@ -1,20 +1,16 @@
 <script lang="ts">
 	import * as Drawer from '$lib/components/ui/drawer/index';
-	import * as Dialog from '$lib/components/ui/dialog/index';
 	import Heading from '$lib/components/Heading.svelte';
 	import SecondaryButton from '$lib/components/SecondaryButton.svelte';
-	import PrimaryButton from '$lib/components/PrimaryButton.svelte';
 	import { goto } from '$app/navigation';
+	import { getContext } from 'svelte';
 
 	let email = $state('');
 	let order = $state('');
 	let disabled = $derived(email.length === 0 || order.length === 0);
 	let showDrawer = $state(false);
-	let openDialog = $state(false);
 
-	const handleOpenDialog = () => {
-		openDialog = !openDialog;
-	};
+	const cancelDialog = getContext<{ open: () => void }>('cancelDialog');
 
 	const handleShowDrawer = () => {
 		showDrawer = !showDrawer;
@@ -44,8 +40,8 @@
 		<div class="mt-8 flex items-center gap-2">
 			<img src="/icons/order.svg" alt="order" />
 			<label class="font-manrope" for="">Order confirmation</label>
-			<button onclick={handleShowDrawer}>
-				<img class="ml-4 h-5 w-5" src="/icons/help.svg" alt="help" />
+			<button class="pl-3" onclick={handleShowDrawer}>
+				<img class="h-5 w-5" src="/icons/help.svg" alt="help" />
 			</button>
 		</div>
 
@@ -56,7 +52,7 @@
 			bind:value={order}
 		/>
 	</div>
-	<div class="flex flex-col">
+	<div class="flex flex-col pb-5">
 		<SecondaryButton
 			label="Look up order"
 			onClick={() => {
@@ -66,7 +62,7 @@
 		/>
 		<button
 			class="font-manrope mt-5 text-center font-bold text-black underline"
-			onclick={handleOpenDialog}>Cancel</button
+			onclick={cancelDialog.open}>Cancel</button
 		>
 	</div>
 </div>
@@ -90,27 +86,4 @@
 			</Drawer.Footer>
 		</Drawer.Content>
 	</Drawer.Root>
-{/if}
-
-{#if openDialog}
-	<Dialog.Root bind:open={openDialog}>
-		<Dialog.Content>
-			<Dialog.Header>
-				<div class="flex items-center justify-end">
-					<button onclick={handleOpenDialog}>
-						<img src="/icons/close.svg" alt="close" />
-					</button>
-				</div>
-				<Dialog.Title>Are you sure you want to cancel?</Dialog.Title>
-				<Dialog.Description>
-					If you cancel, you will lose all your progress and the return will not be applied.
-				</Dialog.Description>
-			</Dialog.Header>
-			<Dialog.Footer>
-				<Dialog.Close>
-					<PrimaryButton className="mt-10" label="Yes, cancel" onClick={() => goto('/')} />
-				</Dialog.Close>
-			</Dialog.Footer>
-		</Dialog.Content>
-	</Dialog.Root>
 {/if}

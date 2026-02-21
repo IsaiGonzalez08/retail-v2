@@ -8,12 +8,12 @@ export const steps = [
 	},
 	{
 		id: 2,
-		title: 'Select Items',
+		title: 'Items',
 		active: false
 	},
 	{
 		id: 3,
-		title: 'Return Reason',
+		title: 'Return',
 		active: false
 	},
 	{
@@ -35,5 +35,40 @@ export const items = [
 		size: 'Medium',
 		quantity: 1,
 		price: '$148.00'
+	},
+	{
+		img: '/item-2.png',
+		name: 'Blue Cardigan',
+		size: 'Medium',
+		quantity: 1,
+		price: '$199.00'
+	},
+	{
+		img: '/item-3.jpg',
+		name: 'Mohair Cardigan',
+		size: 'Medium',
+		quantity: 1,
+		price: '$148.00'
+	},
+	{
+		img: '/item-4.png',
+		name: 'Pleated shorts',
+		size: 'Medium',
+		quantity: 1,
+		price: '$160.00'
+	},
+	{
+		img: '/item-3.jpg',
+		name: 'Mohair Cardigan',
+		size: 'Medium',
+		quantity: 1,
+		price: '$148.00'
+	},
+	{
+		img: '/item-4.png',
+		name: 'Pleated shorts',
+		size: 'Medium',
+		quantity: 1,
+		price: '$160.00'
 	}
 ];
