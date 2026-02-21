@@ -1,11 +1,13 @@
 <script>
 	import { goto } from '$app/navigation';
 	import PrimaryButton from '$lib/components/PrimaryButton.svelte';
+
+	let random = Math.floor(Math.random() * 4) + 1;
 </script>
 
 <div
 	class="flex w-full flex-col px-6 py-20"
-	style="background-image: url('/retail-bg-1.jpg'); background-size: cover;"
+	style="background-image: url('/retail-bg-{random}.jpg'); background-size: cover;"
 >
 	<div class="flex h-1/2 flex-col items-center justify-start">
 		<img class="w-72" src="/icons/retail-icon.svg" alt="retail" />
